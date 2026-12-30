@@ -33,8 +33,8 @@ fun statusToneColor(tone: StatusTone): Color = when (tone) {
 @Composable
 fun InlineStatus(
     message: String,
-    tone: StatusTone = StatusTone.Neutral,
     modifier: Modifier = Modifier,
+    tone: StatusTone = StatusTone.Neutral,
     isLoading: Boolean = false,
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null

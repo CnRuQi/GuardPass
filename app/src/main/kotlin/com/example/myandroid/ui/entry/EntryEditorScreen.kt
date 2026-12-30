@@ -58,11 +58,13 @@ import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.SmallTopAppBar
+import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.TabRowWithContour
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
@@ -500,25 +502,30 @@ fun EntryEditorContent(
             }
         }
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = contentPadding.calculateBottomPadding())
-                .padding(horizontal = 16.dp, vertical = 10.dp)
-        ) {
-            Button(
-                onClick = onSave,
-                enabled = !state.isSaving && !state.isDeleting,
-                minHeight = 48.dp,
-                colors = ButtonDefaults.buttonColorsPrimary(),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-            ) {
-                Text(
-                    text = if (state.isSaving) "保存中…" else "保存记录",
-                    color = if (state.isSaving) MiuixTheme.colorScheme.disabledOnPrimary else MiuixTheme.colorScheme.onPrimary
-                )
+        Surface(color = MiuixTheme.colorScheme.surface) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                HorizontalDivider()
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = contentPadding.calculateBottomPadding())
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
+                ) {
+                    Button(
+                        onClick = onSave,
+                        enabled = !state.isSaving && !state.isDeleting,
+                        minHeight = 48.dp,
+                        colors = ButtonDefaults.buttonColorsPrimary(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                    ) {
+                        Text(
+                            text = if (state.isSaving) "保存中…" else "保存记录",
+                            color = if (state.isSaving) MiuixTheme.colorScheme.disabledOnPrimary else MiuixTheme.colorScheme.onPrimary
+                        )
+                    }
+                }
             }
         }
     }

@@ -52,4 +52,20 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
     fun clearMessage() {
         _state.value = _state.value.copy(message = null, exportContent = null)
     }
+
+    fun onExportSaved() {
+        _state.value = BackupUiState(message = "加密备份已导出", success = true)
+    }
+
+    fun onExportCancelled() {
+        _state.value = _state.value.copy(message = null, exportContent = null)
+    }
+
+    fun onExportFailed(error: String) {
+        _state.value = BackupUiState(message = "导出写入失败：$error", success = false)
+    }
+
+    fun reportError(message: String) {
+        _state.value = BackupUiState(message = message, success = false)
+    }
 }

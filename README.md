@@ -68,38 +68,35 @@ app/src/main/kotlin/com/example/myandroid/ui/
 - 旧 API Key 数据会从历史的 username 存储形式迁移到加密 secret。
 - 复制敏感内容后，应用会在剪贴板仍由自身持有时自动清理。
 
-## 腾讯构建源
+## 构建源与 CI
 
-项目已将腾讯镜像放在优先位置，官方源作为回退：
+项目使用官方构建源（避免镜像站 404 或反爬拦截导致构建失败）：
 
-- Google Maven：`https://mirrors.cloud.tencent.com/repository/maven-google/`
-- Gradle Plugin：`https://mirrors.cloud.tencent.com/repository/gradle-plugin/`
-- Maven 公共仓库：`https://mirrors.cloud.tencent.com/repository/maven-public/`
-- Gradle Wrapper：`https://mirrors.cloud.tencent.com/gradle/gradle-9.7.1-bin.zip`
+- Google Maven：`google()`
+- Maven Central：`mavenCentral()`
+- Gradle Plugin Portal：`gradlePluginPortal()`
+- Gradle Wrapper：`https://services.gradle.org/distributions/gradle-9.7.1-bin.zip`
 
-配置位于 `settings.gradle` 和 `gradle/wrapper/gradle-wrapper.properties`。项目不会自动通过 Foojay 下载 JDK，Gradle 应使用 Android Studio 配置的 JDK 或 `JAVA_HOME`。
+配置位于 `settings.gradle` 和 `gradle/wrapper/gradle-wrapper.properties`。项目已接入 GitHub Actions CI（`.github/workflows/android-ci.yml`），在每次推送 `main` 或发起 PR 时自动执行 Debug 构建、JVM/Robolectric 单测、AndroidTest 编译与 Lint 检查。
 
 ## Windows 环境配置
 
-建议使用 JDK 21 运行 Gradle。以本机目录为例：
+建议使用 JDK 21 运行 Gradle：
 
 1. 安装 Android SDK Platform 36 和 Build Tools 36.0.0。
-2. 在 Android Studio 的 Gradle JDK 设置中选择 `D:\DevTools\Java` 下的 JDK 21，或选择 Android Studio 自带的 JDK。
-3. 在项目根目录的 `local.properties` 中配置 SDK。该文件不会提交到 Git：
+2. 在 Android Studio 的 Gradle JDK 设置中选择本地 JDK 21 根目录，或选择 Android Studio 自带的 JDK。
+3. 在项目根目录的 `local.properties` 中配置 SDK（该文件已被 `.gitignore` 排除，不会提交到 Git）：
 
 ```properties
-sdk.dir=D:/DevTools/Android/Sdk
+sdk.dir=<你的 Android SDK 路径，例如 C:/Android/Sdk>
 ```
 
 也可以在 PowerShell 中指定环境变量：
 
 ```powershell
-$env:JAVA_HOME = 'D:\DevTools\Java'
-$env:GRADLE_USER_HOME = Join-Path (Get-Location) '.gradle'
-$env:ANDROID_USER_HOME = Join-Path (Get-Location) '.android'
+$env:JAVA_HOME = '<你的 JDK 21 根目录>'
+$env:ANDROID_HOME = '<你的 Android SDK 根目录>'
 ```
-
-如果 `D:\DevTools\Java` 是 JDK 集合目录，请将 `JAVA_HOME` 和 Android Studio Gradle JDK 改为其中实际的 JDK 21 根目录。
 
 ## 构建、测试和安装
 

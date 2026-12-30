@@ -2,6 +2,7 @@ package com.example.myandroid.ui.settings
 
 import android.app.Application
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -69,11 +70,11 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         try {
             val encryptedUsername = encryptStoredSecret(normalized.username)
             val encryptedPassword = encryptStoredSecret(normalized.password)
-            prefs.edit()
-                .putString(KEY_SERVER_URL, normalized.serverUrl)
-                .putString(KEY_USERNAME, encryptedUsername)
-                .putString(KEY_PASSWORD, encryptedPassword)
-                .apply()
+            prefs.edit {
+                putString(KEY_SERVER_URL, normalized.serverUrl)
+                putString(KEY_USERNAME, encryptedUsername)
+                putString(KEY_PASSWORD, encryptedPassword)
+            }
             _config.value = normalized
         } catch (e: Exception) {
             _connectionStatus.value = StatusMessage("config_failed", false, e.message)
@@ -169,10 +170,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     private fun rewriteStoredSecrets(username: String, password: String) {
         try {
-            prefs.edit()
-                .putString(KEY_USERNAME, encryptStoredSecret(username))
-                .putString(KEY_PASSWORD, encryptStoredSecret(password))
-                .apply()
+            prefs.edit {
+                putString(KEY_USERNAME, encryptStoredSecret(username))
+                putString(KEY_PASSWORD, encryptStoredSecret(password))
+            }
         } catch (_: Exception) {
             // Keep the loaded values available; the next successful save retries encryption.
         }

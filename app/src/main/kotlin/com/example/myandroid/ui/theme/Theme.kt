@@ -1,12 +1,18 @@
 package com.example.myandroid.ui.theme
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.content.edit
+import androidx.core.view.WindowCompat
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.theme.darkColorScheme
 import top.yukonga.miuix.kmp.theme.lightColorScheme
@@ -47,9 +53,9 @@ object GuardPassThemeSettings {
         val valid = sanitize(mode)
         context.applicationContext
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putString(KEY_THEME_MODE, valid)
-            .apply()
+            .edit {
+                putString(KEY_THEME_MODE, valid)
+            }
         themeModeState.state.value = valid
     }
 
@@ -179,11 +185,25 @@ fun GuardPassTheme(
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
+    val view = LocalView.current
     val modeState = rememberGuardPassThemeModeState()
     val dark = darkTheme ?: when (modeState.value) {
         GuardPassThemeSettings.MODE_DARK -> true
         GuardPassThemeSettings.MODE_LIGHT -> false
         else -> isSystemInDarkTheme()
+    }
+    if (!view.isInEditMode) {
+        SideEffect {
+            val activity = context.findActivity()
+            activity?.window?.let { window ->
+                runCatching {
+                    WindowCompat.getInsetsController(window, view).apply {
+                        isAppearanceLightStatusBars = !dark
+                        isAppearanceLightNavigationBars = !dark
+                    }
+                }
+            }
+        }
     }
     val extended = if (dark) {
         GuardPassExtendedColors(success = SlateSuccessDark, warning = SlateWarningDark)
@@ -206,4 +226,10 @@ fun VisionOSPasswordManagerTheme(
     content: @Composable () -> Unit
 ) {
     GuardPassTheme(darkTheme = darkTheme, content = content)
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

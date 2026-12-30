@@ -80,18 +80,32 @@ fun SettingsScreenV2(
         ActivityResultContracts.CreateDocument("application/octet-stream")
     ) { uri ->
         val content = backupState.exportContent
-        if (uri != null && content != null) {
+        if (uri == null) {
+            backupViewModel.onExportCancelled()
+        } else if (content != null) {
             runCatching {
-                context.contentResolver.openOutputStream(uri)?.use { it.write(content.toByteArray(Charsets.UTF_8)) }
+                val stream = context.contentResolver.openOutputStream(uri)
+                    ?: error("无法打开目标文件")
+                stream.use { it.write(content.toByteArray(Charsets.UTF_8)) }
+            }.onSuccess {
+                backupViewModel.onExportSaved()
+            }.onFailure {
+                backupViewModel.onExportFailed(it.message ?: "无法写入文件")
             }
+        } else {
             backupViewModel.clearMessage()
         }
     }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri != null) {
-            pendingImportContent = runCatching {
+            val content = runCatching {
                 context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
             }.getOrNull()
+            if (content.isNullOrBlank()) {
+                backupViewModel.reportError("无法读取所选备份文件")
+            } else {
+                pendingImportContent = content
+            }
         }
     }
 
@@ -125,7 +139,7 @@ fun SettingsScreenV2(
         onRestoreFile = { content, key -> backupViewModel.restore(content, key) },
         pendingImportContent = pendingImportContent,
         onClearPendingImport = { pendingImportContent = null },
-        onImportFileClick = { importLauncher.launch("application/octet-stream") },
+        onImportFileClick = { importLauncher.launch("*/*") },
         contentPadding = contentPadding
     )
 }
@@ -512,7 +526,7 @@ fun SettingsContent(
             else -> "恢复本地备份"
         },
         summary = when (passwordPromptAction) {
-            "export", "upload" -> "请设置备份加密密码，恢复时需要同一密码解密"
+            "export", "upload" -> "请设置备份密码，恢复时需使用同一密码"
             else -> "请输入备份加密密码以解密恢复"
         },
         onDismissRequest = { showPasswordPrompt.value = false }

@@ -137,9 +137,20 @@ class MiuixUiRenderTest {
         composeRule.waitForIdle()
     }
 
+    private fun auditRootDir(): File {
+        val configured = System.getProperty("miuix.audit.dir")?.trim().orEmpty()
+        val root = if (configured.isNotEmpty()) {
+            File(configured)
+        } else {
+            File(System.getProperty("java.io.tmpdir"), "guardpass-miuix-audit")
+        }
+        if (!root.exists()) root.mkdirs()
+        return root
+    }
+
     private fun capturePng(name: String): Bitmap {
         settleAnimations()
-        val dir = File("P:/project/.miuix-ref/screenshots")
+        val dir = File(auditRootDir(), "screenshots")
         if (!dir.exists()) dir.mkdirs()
         val activity = composeRule.activity
         val composeView = findComposeView(activity.window.decorView)
@@ -601,6 +612,6 @@ class MiuixUiRenderTest {
             report.append("  under44dp=${small.size}: $small\n")
             assertTrue("${names[p]} 可点击节点横向越界: $overflow", overflow.isEmpty())
         }
-        File("P:/project/.miuix-ref/guardpass-layout-audit.txt").writeText(report.toString(), Charsets.UTF_8)
+        File(auditRootDir(), "guardpass-layout-audit.txt").writeText(report.toString(), Charsets.UTF_8)
     }
 }

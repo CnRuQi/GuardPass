@@ -8,6 +8,7 @@
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+.idea/
 /node_modules
 .DS_Store
 /build
@@ -19,3 +20,10 @@ local.properties
 /.android-sdk
 /.kotlin
 /gradle/gradle-daemon-jvm.properties
+
+# Signing keys & local secrets
+*.jks
+*.keystore
+*.p12
+.env
+.env.*

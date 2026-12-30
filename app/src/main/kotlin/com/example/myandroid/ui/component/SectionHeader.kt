@@ -12,8 +12,8 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 @Composable
 fun AppSectionHeader(
     title: String,
-    supportingText: String? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    supportingText: String? = null
 ) {
     Column(
         modifier = modifier
