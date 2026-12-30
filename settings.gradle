@@ -1,20 +1,20 @@
 pluginManagement {
     repositories {
+        google()
+        mavenCentral()
         maven { url 'https://mirrors.cloud.tencent.com/repository/maven-google/' }
         maven { url 'https://mirrors.cloud.tencent.com/repository/gradle-plugin/' }
         maven { url 'https://mirrors.cloud.tencent.com/repository/maven-public/' }
-        google()
-        mavenCentral()
         gradlePluginPortal()
     }
 }
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        maven { url 'https://mirrors.cloud.tencent.com/repository/maven-google/' }
-        maven { url 'https://mirrors.cloud.tencent.com/repository/maven-public/' }
         google()
         mavenCentral()
+        maven { url 'https://mirrors.cloud.tencent.com/repository/maven-google/' }
+        maven { url 'https://mirrors.cloud.tencent.com/repository/maven-public/' }
     }
 }
 rootProject.name = "MyAndroid"

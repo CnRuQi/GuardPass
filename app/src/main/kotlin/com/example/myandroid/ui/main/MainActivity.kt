@@ -6,13 +6,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,8 +25,15 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import com.example.myandroid.R
 import com.example.myandroid.ui.AppNavHost
-import com.example.myandroid.ui.theme.VisionOSPasswordManagerTheme
+import com.example.myandroid.ui.theme.GuardPassTheme
 import com.example.myandroid.util.BiometricHelper
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 class MainActivity : FragmentActivity() {
     private val locked = mutableStateOf(false)
@@ -37,7 +43,7 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge()
         locked.value = shouldLock()
         setContent {
-            VisionOSPasswordManagerTheme {
+            GuardPassTheme {
                 AppLockGate(
                     activity = this,
                     locked = locked.value,
@@ -90,26 +96,57 @@ private fun AppLockGate(
             })
         }
 
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.padding(32.dp)
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = MiuixTheme.colorScheme.surface
+        ) { padding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+                contentAlignment = Alignment.Center
+            ) {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp),
+                    cornerRadius = 20.dp,
+                    insideMargin = PaddingValues(24.dp)
                 ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_lock),
-                        contentDescription = "应用已锁定",
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                    Text("GuardPass 已锁定", style = MaterialTheme.typography.headlineMedium)
-                    Text(
-                        error ?: "验证身份后继续",
-                        color = if (error == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Button(onClick = { error = null; attempt++ }) {
-                        Text("重新验证")
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_lock),
+                            contentDescription = "应用已锁定",
+                            tint = MiuixTheme.colorScheme.primary,
+                            modifier = Modifier.size(44.dp)
+                        )
+                        Text(
+                            text = "GuardPass 已锁定",
+                            style = MiuixTheme.textStyles.title2,
+                            color = MiuixTheme.colorScheme.onSurfaceContainer
+                        )
+                        Text(
+                            text = error ?: "验证身份后继续访问密码库",
+                            color = if (error == null) MiuixTheme.colorScheme.onBackgroundVariant else MiuixTheme.colorScheme.error,
+                            style = MiuixTheme.textStyles.body2
+                        )
+                        Button(
+                            onClick = {
+                                error = null
+                                attempt++
+                            },
+                            minHeight = 48.dp,
+                            colors = ButtonDefaults.buttonColorsPrimary(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                        ) {
+                            Text("重新验证", color = MiuixTheme.colorScheme.onPrimary)
+                        }
                     }
                 }
             }

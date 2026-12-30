@@ -1,6 +1,6 @@
 # GuardPass
 
-GuardPass 是一个本地优先的 Android 密码管理器，用于保存账号、密码、API Key、网址和备注。当前版本已从旧的多 Activity 页面重构为单 Activity + Navigation Compose，并使用 Material 3 提供适配手机和大屏的界面。
+GuardPass 是一个本地优先的 Android 密码管理器，用于保存账号、密码、API Key、网址和备注。当前版本已从旧的多 Activity 页面重构为单 Activity + Navigation Compose，界面基于 [Miuix 0.7.2](https://compose-miuix-ui.github.io/miuix/zh_CN/) 重建（Vault Slate 冷钢卡匣设计，设计契约见根目录 `DESIGN.md`）。
 
 ## 功能
 
@@ -12,8 +12,8 @@ GuardPass 是一个本地优先的 Android 密码管理器，用于保存账号�
 - 应用锁：支持生物识别或设备凭据。
 - 备份：导出和恢复本地加密备份文件。
 - WebDAV：上传和恢复与本地文件相同格式的加密备份。
-- 响应式 UI：紧凑手机使用底部导航，宽屏使用导航栏；页面适配系统安全区和输入法。
-- 主题：支持浅色、深色和跟随系统，使用统一的 Material 3 色彩、排版和动效。
+- 导航与布局：Miuix `NavigationBar` 底部导航（密码库 / 收藏 / 分类 / 设置）；页面适配系统安全区和输入法。
+- 主题：支持浅色、深色和跟随系统，基于 Miuix `MiuixTheme` 色彩与文字样式体系并本地持久化。
 
 `LINEAR_OAUTH_PLAN.md` 中的 Linear OAuth 暂不实现。该文件只作为未来设计资料，不属于当前运行路径。
 
@@ -21,16 +21,16 @@ GuardPass 是一个本地优先的 Android 密码管理器，用于保存账号�
 
 | 领域 | 当前实现 |
 | --- | --- |
-| UI | Kotlin、Jetpack Compose、Material 3 |
+| UI | Kotlin、Jetpack Compose、Miuix 0.7.2 |
 | 导航 | 单 `MainActivity`、Navigation Compose |
 | 状态 | ViewModel、StateFlow、LiveData |
-| 数据 | Room 2.6.1 |
+| 数据 | Room 2.7.2 |
 | 加密 | Android Keystore AES-GCM；备份使用 AES-GCM + PBKDF2 |
 | 网络 | OkHttp 4.12.0，WebDAV |
 | 序列化 | Gson 2.10.1 |
 | 生物识别 | AndroidX Biometric |
 | Android | `minSdk 24`，`targetSdk 36`，`compileSdk 36` |
-| 构建 | AGP 8.7.3、Gradle 9.7.1、Kotlin 2.1.0 |
+| 构建 | AGP 9.3.1（内置 Kotlin 2.2.10）、Gradle 9.7.1、Compose 编译插件 Kotlin 2.2.10、Compose BOM 2025.11.00 |
 | Java | Gradle 使用 JDK 21；Android 源码和 Kotlin JVM 目标为 Java 11 |
 
 ## 代码结构
@@ -53,10 +53,10 @@ app/src/main/kotlin/com/example/myandroid/ui/
 ├── entry/              # 记录编辑
 ├── category/           # 分类管理
 ├── settings/           # 安全、WebDAV 和数据设置
-└── theme/              # ColorScheme、Typography、Shape
+└── theme/              # Miuix ColorScheme、TextStyles 与扩展语义色
 ```
 
-旧的 Activity 和 Compose 页面源码暂时保留用于迁移参考，但 Manifest 只注册新的 `MainActivity`，当前导航不会再启动旧页面。
+旧版未注册的重复 Activity、V1 页面和 Glass 组件源码已在 Miuix 重建中清理（无引用纯 UI 壳）；独立的 `AddEditViewModel`、`SearchViewModel`、`MainViewModel` 业务类仍保留且可编译。Manifest 只注册 `MainActivity`。
 
 ## 数据兼容与安全
 

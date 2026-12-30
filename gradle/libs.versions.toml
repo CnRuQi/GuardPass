@@ -1,11 +1,12 @@
 [versions]
-agp = "8.7.3"
-kotlin = "2.1.0"
-compose-bom = "2024.12.01"
-activity-compose = "1.9.3"
+agp = "9.3.1"
+kotlin = "2.2.10"
+compose-bom = "2025.11.00"
+miuix = "0.7.2"
+activity-compose = "1.10.1"
 navigation-compose = "2.8.5"
-lifecycle = "2.7.0"
-room = "2.6.1"
+lifecycle = "2.9.4"
+room = "2.7.2"
 fragment = "1.8.5"
 okhttp = "4.12.0"
 gson = "2.10.1"
@@ -19,6 +20,7 @@ espressoCore = "3.5.1"
 [libraries]
 # Compose BOM
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
+compose-runtime = { group = "androidx.compose.runtime", name = "runtime" }
 compose-ui = { group = "androidx.compose.ui", name = "ui" }
 compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
 compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
@@ -26,6 +28,7 @@ compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling
 compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
 compose-animation = { group = "androidx.compose.animation", name = "animation" }
+miuix-android = { group = "top.yukonga.miuix.kmp", name = "miuix-android", version.ref = "miuix" }
 
 # Activity & Navigation
 activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activity-compose" }
@@ -64,5 +67,4 @@ compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-mani
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

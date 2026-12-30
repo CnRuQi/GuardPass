@@ -1,99 +1,76 @@
 package com.example.myandroid.ui.component
 
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import com.example.myandroid.R
 import com.example.myandroid.ui.AppRoute
+import top.yukonga.miuix.kmp.basic.NavigationBar
+import top.yukonga.miuix.kmp.basic.NavigationItem
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.icons.useful.Like
+import top.yukonga.miuix.kmp.icon.icons.useful.NavigatorSwitch
+import top.yukonga.miuix.kmp.icon.icons.useful.Settings
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
-private data class NavigationItem(
+val LocalGuardPassSnackbar = staticCompositionLocalOf<SnackbarHostState?> { null }
+
+private data class GuardPassNavTab(
     val route: String,
-    val label: String,
-    val icon: Int
+    val label: String
 )
 
-private val navigationItems = listOf(
-    NavigationItem(AppRoute.Vault.path, "密码库", R.drawable.ic_home),
-    NavigationItem(AppRoute.Favorites.path, "收藏", R.drawable.ic_star_filled),
-    NavigationItem(AppRoute.Categories.path, "分类", R.drawable.ic_category),
-    NavigationItem(AppRoute.Settings.path, "设置", R.drawable.ic_settings)
+private val guardPassTabs = listOf(
+    GuardPassNavTab(AppRoute.Vault.path, "密码库"),
+    GuardPassNavTab(AppRoute.Favorites.path, "收藏"),
+    GuardPassNavTab(AppRoute.Categories.path, "分类"),
+    GuardPassNavTab(AppRoute.Settings.path, "设置")
 )
 
 @Composable
 fun AppScaffold(
     selectedRoute: String,
     onRouteSelected: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     content: @Composable (PaddingValues) -> Unit
 ) {
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val expanded = maxWidth >= 600.dp
-        if (expanded) {
-            Row(modifier = Modifier.fillMaxSize()) {
-                NavigationRail(
-                    containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface
-                ) {
-                    Column {
-                        navigationItems.forEach { item ->
-                            NavigationRailItem(
-                                selected = selectedRoute == item.route,
-                                onClick = { onRouteSelected(item.route) },
-                                icon = {
-                                    Icon(
-                                        painter = painterResource(item.icon),
-                                        contentDescription = item.label
-                                    )
-                                },
-                                label = { Text(item.label) }
-                            )
-                        }
-                    }
-                }
-                Scaffold(
-                    modifier = Modifier.weight(1f),
-                    contentWindowInsets = WindowInsets.safeDrawing
-                ) { padding ->
-                    content(padding)
-                }
-            }
-        } else {
-            Scaffold(
-                modifier = Modifier.fillMaxSize(),
-                contentWindowInsets = WindowInsets.safeDrawing,
-                bottomBar = {
-                    NavigationBar {
-                        navigationItems.forEach { item ->
-                            NavigationBarItem(
-                                selected = selectedRoute == item.route,
-                                onClick = { onRouteSelected(item.route) },
-                                icon = {
-                                    Icon(
-                                        painter = painterResource(item.icon),
-                                        contentDescription = item.label
-                                    )
-                                },
-                                label = { Text(item.label) }
-                            )
-                        }
-                    }
-                }
-            ) { padding ->
-                content(padding)
-            }
+    val selectedIndex = guardPassTabs.indexOfFirst { it.route == selectedRoute }.coerceAtLeast(0)
+    val categoryIcon = ImageVector.vectorResource(id = R.drawable.ic_category)
+    val items = listOf(
+        NavigationItem(guardPassTabs[0].label, MiuixIcons.Useful.NavigatorSwitch),
+        NavigationItem(guardPassTabs[1].label, MiuixIcons.Useful.Like),
+        NavigationItem(guardPassTabs[2].label, categoryIcon),
+        NavigationItem(guardPassTabs[3].label, MiuixIcons.Useful.Settings)
+    )
+
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        containerColor = MiuixTheme.colorScheme.surface,
+        bottomBar = {
+            NavigationBar(
+                items = items,
+                selected = selectedIndex,
+                onClick = { index -> onRouteSelected(guardPassTabs[index].route) },
+                color = MiuixTheme.colorScheme.surfaceContainer,
+                showDivider = true
+            )
+        },
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        }
+    ) { padding ->
+        CompositionLocalProvider(LocalGuardPassSnackbar provides snackbarHostState) {
+            content(padding)
         }
     }
 }

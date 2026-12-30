@@ -1,15 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-}
-
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
-kotlin {
-    compilerOptions {
-        jvmTarget = JvmTarget.JVM_11
-    }
 }
 
 android {
@@ -41,12 +32,18 @@ android {
     buildFeatures {
         compose = true
     }
+
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
 }
 
 dependencies {
     implementation libs.core.ktx
 
+    implementation libs.miuix.android
     implementation platform(libs.compose.bom)
+    implementation libs.compose.runtime
     implementation libs.compose.ui
     implementation libs.compose.ui.graphics
     implementation libs.compose.ui.tooling.preview
@@ -73,6 +70,10 @@ dependencies {
     implementation libs.biometric
 
     testImplementation libs.junit
+    testImplementation platform(libs.compose.bom)
+    testImplementation("org.robolectric:robolectric:4.17")
+    testImplementation libs.compose.ui.test.junit4
+    testImplementation libs.compose.ui.test.manifest
     androidTestImplementation platform(libs.compose.bom)
     debugImplementation platform(libs.compose.bom)
     androidTestImplementation libs.espresso.core

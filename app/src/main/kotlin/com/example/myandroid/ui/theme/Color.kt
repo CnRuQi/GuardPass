@@ -1,52 +1,67 @@
 package com.example.myandroid.ui.theme
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-// GuardPass uses a quiet, high-contrast workbench palette instead of glass or gradients.
-val Ink = Color(0xFF162322)
-val InkMuted = Color(0xFF5D6C69)
-val Paper = Color(0xFFF5F7F5)
-val Surface = Color(0xFFFFFFFF)
-val Teal = Color(0xFF1D776F)
-val TealDark = Color(0xFF125A54)
-val TealSoft = Color(0xFFD5ECE7)
-val Amber = Color(0xFF9A6500)
-val AmberSoft = Color(0xFFFFE9B8)
-val Danger = Color(0xFFBA3A36)
-val DangerSoft = Color(0xFFFFDAD6)
-val Line = Color(0xFFD6DEDA)
-val Mask = Color(0xFF97A7A2)
+// GuardPass "Vault Slate" (冷钢卡匣) semantic tokens — see DESIGN.md section 5.
+val SlateCanvasLight = Color(0xFFF2F5FA)
+val SlateCardLight = Color(0xFFFFFFFF)
+val SlateInsetLight = Color(0xFFE8EEF9)
+val SlateOnInsetLight = Color(0xFF233044)
 
-// Compatibility aliases for the source-only legacy screens kept in the project.
-val Purple500 = Teal
-val Purple600 = TealDark
-val Purple400 = Color(0xFF4E9A91)
-val Purple50 = TealSoft
-val Purple100 = Color(0xFFEAF5F2)
-val BackgroundLight = Paper
-val BackgroundDark = Color(0xFF101918)
-val SurfaceLight = Surface
-val SurfaceDark = Color(0xFF1D2927)
-val GlassWhite = Color(0x66FFFFFF)
-val GlassDark = Color(0x66101918)
-val GlassBorder = Color(0x80FFFFFF)
-val GlassBorderDark = Color(0x33FFFFFF)
-val TextPrimary = Ink
-val TextSecondary = InkMuted
-val TextTertiary = Color(0xFF899793)
-val TextPrimaryDark = Color(0xFFE8F0ED)
-val TextSecondaryDark = Color(0xFFB0BFBA)
-val TextTertiaryDark = Color(0xFF7E8D88)
-val ErrorRed = Danger
-val SuccessGreen = Color(0xFF277C58)
-val WarningOrange = Amber
-val InfoBlue = Color(0xFF226A9B)
-val PasswordMask = Mask
-val PasswordMaskDark = Color(0xFF667671)
-val GradientStart = Paper
-val GradientMid = Color(0xFFE7F1ED)
-val GradientEnd = Color(0xFFF6F0E3)
-val ChipUnselected = Color(0xFFE4EBE8)
-val ChipSelected = Teal
-val ChipSelectedText = Color.White
-val ChipUnselectedText = Ink
+val SlatePrimaryLight = Color(0xFF1B63D9)
+val SlateOnPrimaryLight = Color(0xFFFFFFFF)
+val SlatePrimaryContainerLight = Color(0xFFDCE8FF)
+val SlateOnPrimaryContainerLight = Color(0xFF123B7A)
+
+val SlateTextPrimaryLight = Color(0xFF141B26)
+val SlateTextSecondaryLight = Color(0xFF4A5568)
+val SlateOutlineLight = Color(0xFF738198)
+val SlateDividerLight = Color(0xFFDDE3EE)
+
+val SlateErrorLight = Color(0xFFD92D20)
+val SlateErrorContainerLight = Color(0xFFFDF0EF)
+val SlateOnErrorContainerLight = Color(0xFF8F1D14)
+val SlateSuccessLight = Color(0xFF16794C)
+val SlateWarningLight = Color(0xFF8A5A00)
+
+val SlateSecondaryLight = Color(0xFFDCE5F2)
+val SlateSecondaryVariantLight = Color(0xFFDCE5F2)
+val SlateDisabledPrimaryLight = Color(0xFFB8CEF2)
+val SlateDisabledPrimaryButtonLight = Color(0xFFC7D8F5)
+val SlateDisabledSurfaceLight = Color(0xFF7D889B)
+val SlateDisabledSecondaryTextLight = Color(0xFF6E7B90)
+
+val SlateCanvasDark = Color(0xFF12161F)
+val SlateCardDark = Color(0xFF1B2230)
+val SlateInsetDark = Color(0xFF253046)
+val SlateOnInsetDark = Color(0xFFD6E0F0)
+
+val SlatePrimaryDark = Color(0xFF6EA8FF)
+val SlateOnPrimaryDark = Color(0xFF0B1526)
+val SlatePrimaryContainerDark = Color(0xFF1E355E)
+val SlateOnPrimaryContainerDark = Color(0xFFA9CBFF)
+
+val SlateTextPrimaryDark = Color(0xFFECF1F8)
+val SlateTextSecondaryDark = Color(0xFFA3AEC2)
+val SlateOutlineDark = Color(0xFF6E7E99)
+val SlateDividerDark = Color(0xFF2A3548)
+
+val SlateErrorDark = Color(0xFFFF8A80)
+val SlateOnErrorDark = Color(0xFF2B0B0D)
+val SlateErrorContainerDark = Color(0xFF3B1518)
+val SlateOnErrorContainerDark = Color(0xFFFFD2CC)
+val SlateSuccessDark = Color(0xFF5CD694)
+val SlateWarningDark = Color(0xFFE8B45A)
+
+val SlateSecondaryDark = Color(0xFF2A364E)
+val SlateDisabledPrimaryDark = Color(0xFF2C3F63)
+val SlateDisabledSurfaceDark = Color(0xFF5F6B80)
+val SlateDisabledSecondaryTextDark = Color(0xFF6E7D99)
+val SlateContainerHighestDark = Color(0xFF232D3F)
+
+@Immutable
+data class GuardPassExtendedColors(
+    val success: Color,
+    val warning: Color
+)
